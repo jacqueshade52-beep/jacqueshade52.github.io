@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Gold Academie | Maîtrisez le Marché de l'Or</title>
+    
+    <!-- Meta tags pour SEO et partage social -->
+    <meta name="description" content="Formation complète pour dominer le trading de l'or (XAUUSD). Passez de l'amateurisme à la rentabilité systématique avec notre méthode éprouvée.">
+    <meta property="og:title" content="Gold Academie | Maîtrisez le Marché de l'Or">
+    <meta property="og:description" content="La formation complète pour trader l'or comme un professionnel.">
+    <meta property="og:type" content="website">
+    
+    <!-- CSS et Fonts -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Configuration Tailwind -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ecb613",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#0a0a0c",
+                        "card-dark": "#16161a",
+                        "border-dark": "#2a2a2e"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Crimson Pro", "serif"]
+                    },
+                    borderRadius: { 
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "full": "9999px" 
+                    },
+                    screens: {
+                        'xs': '375px',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'slide-down': 'slideDown 0.6s ease-out',
+                        'scale-in': 'scaleIn 0.5s ease-out',
+                        'modal-in': 'modalIn 0.3s ease-out',
+                    }
+                },
+            },
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        /* Reset et styles globaux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Manrope', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        /* Styles pour le défilement fluide entre sections */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Suppression des animations au chargement si l'utilisateur a désactivé les animations */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            
+            .section-transition {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+        
+        .gold-glow { 
+            box-shadow: 0 0 20px rgba(236, 182, 19, 0.2); 
+        }
+        
+        .bg-gold-gradient { 
+            background: linear-gradient(135deg, #ecb613 0%, #b38a0e 100%); 
+        }
+        
+        .bg-dark-gradient { 
+            background: linear-gradient(180deg, #0a0a0c 0%, #16161a 100%); 
+        }
+        
+        .glassmorphic {
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        .signature-font { 
+            font-family: 'Crimson Pro', serif; 
+            font-style: italic; 
+        }
+        
+        /* Classes pour les transitions entre sections */
+        .section-transition {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Animation d'apparition progressive au scroll */
+        .scroll-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .scroll-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Styles pour les modals */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 9999;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Animation d'entrée pour les modals */
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-content {
+            animation: modalIn 0.3s ease-out;
+            transform-origin: center;
+        }
+        
+        /* Animations personnalisées */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Améliorations pour mobile */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+            
+            .section-padding {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+            
+            .mobile-stack {
+                flex-direction: column;
+            }
+            
+            /* Optimisation des animations mobiles */
+            .scroll-fade-in {
+                transition: opacity 0.6s ease, transform 0.6s ease;
+            }
+        }
+        
+        /* Smooth hover effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Transition pour les liens */
+        .link-transition {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .link-transition::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #ecb613;
+            transition: width 0.3s ease;
+        }
+        
+        .link-transition:hover::after {
+            width: 100%;
+        }
+        
+        /* Style pour le défilement personnalisé */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #ecb613;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b38a0e;
+        }
+        
+        /* Transition pour les images de la galerie */
+        .gallery-image {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                       filter 0.5s ease;
+        }
+        
+        .gallery-image:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-[100] border-b border-white/5 bg-background-dark/80 backdrop-blur-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between">
+            <!-- Logo avec animation -->
+            <a class="flex items-center gap-3 group link-transition" href="#">
+                <div class="size-6 md:size-8 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 class="text-white text-lg md:text-xl font-extrabold tracking-tight transition-colors duration-300 group-hover:text-primary">GOLD ACADEMIE</h2>
+            </a>
+            
+            <!-- Navigation Desktop avec transitions -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a class="text-sm font-semibold text-slate-300 hover:text-primary transition-all duration-300 link-transition" href="#program">Programme</a>
+                <a class="text-sm font-semibold text-slate-300 hover:text-primary transition-all duration-300 link-transition" href="#proof">Résultats</a>
+                <a class="text-sm font-semibold text-slate-300 hover:text-primary transition-all duration-300 link-transition" href="#trading-gallery">Galerie</a>
+                <a class="text-sm font-semibold text-slate-300 hover:text-primary transition-all duration-300 link-transition" href="#faq">FAQ</a>
+            </nav>
+            
+            <!-- CTA Desktop avec animation -->
+            <div class="hidden md:flex items-center">
+                <a class="px-5 py-2.5 md:px-6 md:py-3 bg-primary text-background-dark text-sm font-bold md:font-black rounded-lg md:rounded-xl hover:scale-105 transition-all duration-300 gold-glow active:scale-95 hover-lift" href="https://tally.so/r/gDMDe4">
+                    REJOINDRE
+                </a>
+            </div>
+            
+            <!-- Menu Mobile avec animation -->
+            <button id="mobile-menu-button" class="lg:hidden text-white p-2 hover:text-primary transition-colors duration-300">
+                <span class="material-symbols-outlined transition-transform duration-300">menu</span>
+            </button>
+        </div>
+        
+        <!-- Menu Mobile Overlay avec animation -->
+        <div id="mobile-menu" class="lg:hidden hidden absolute top-full left-0 right-0 bg-background-dark/95 backdrop-blur-lg border-t border-border-dark p-6 transition-all duration-300 transform -translate-y-2 opacity-0">
+            <div class="flex flex-col gap-4">
+                <a class="text-lg font-semibold text-white hover:text-primary transition-all duration-300 py-3 px-4 rounded-lg hover:bg-white/5 link-transition" href="#program">Programme</a>
+                <a class="text-lg font-semibold text-white hover:text-primary transition-all duration-300 py-3 px-4 rounded-lg hover:bg-white/5 link-transition" href="#proof">Résultats</a>
+                <a class="text-lg font-semibold text-white hover:text-primary transition-all duration-300 py-3 px-4 rounded-lg hover:bg-white/5 link-transition" href="#trading-gallery">Galerie</a>
+                <a class="text-lg font-semibold text-white hover:text-primary transition-all duration-300 py-3 px-4 rounded-lg hover:bg-white/5 link-transition" href="#faq">FAQ</a>
+                <a class="mt-4 px-6 py-3 bg-primary text-background-dark text-center font-black rounded-xl hover:scale-105 transition-all duration-300 gold-glow hover-lift" href="https://tally.so/r/gDMDe4">
+                    REJOINDRE L'ACADÉMIE
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-16 md:pt-40 md:pb-20 px-4 sm:px-6 overflow-hidden scroll-fade-in">
+        <div class="absolute top-0 right-0 -z-10 w-1/2 h-full bg-primary/5 blur-[120px] rounded-full animate-pulse"></div>
+        
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+            <!-- Hero Content avec animations -->
+            <div class="space-y-6 md:space-y-8 animate-slide-up">
+                <!-- Badge avec animation -->
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest animate-pulse">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                    </span>
+                    Inscriptions Ouvertes - Cohorte Février 2026
+                </div>
+                
+                <!-- Titre Principal avec animation -->
+                <h1 class="hero-title text-4xl md:text-5xl lg:text-7xl font-black leading-tight md:leading-[1.1] text-white animate-slide-up" style="animation-delay: 0.1s;">
+                    GENERER AU MOINS 1000€ PAR MOIS AVEC LA MÉTHODE <span class="text-primary animate-pulse"> CHARBEL HADE</span>
+                </h1>
+                
+                <!-- Description avec animation -->
+                <p class="text-base md:text-lg text-slate-400 max-w-xl leading-relaxed animate-slide-up" style="animation-delay: 0.2s;">
+                    La stratégie complète pour générer au moins 1000€ par mois avec le marché de l'or. Passez de l'amateurisme à une rentabilité progressive avec notre méthode.
+                </p>
+                
+                <!-- Boutons CTA avec animations -->
+                <div class="flex flex-col xs:flex-row gap-4 animate-slide-up" style="animation-delay: 0.3s;">
+                    <a class="flex items-center justify-center px-6 py-3 md:px-8 md:py-4 bg-primary text-background-dark font-bold rounded-xl gold-glow hover:translate-y-[-2px] transition-all duration-300 hover-lift" href="https://tally.so/r/gDMDe4">
+                        COMMENCER MAINTENANT
+                    </a>
+                    <a class="flex items-center justify-center px-6 py-3 md:px-8 md:py-4 border border-border-dark text-white font-bold rounded-xl hover:bg-white/5 transition-all duration-300 hover-lift" href="#trading-gallery">
+                        VOIR LA GALERIE
+                    </a>
+                </div>
+                
+                <!-- Social Proof avec animation -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-4 animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="flex -space-x-2">
+                        <img alt="Portrait of a male trader" class="size-8 rounded-full border-2 border-background-dark transition-transform duration-300 hover:scale-110 hover:z-10" src="./gaga.jpg"/>
+                        <img alt="Portrait of a female trader" class="size-8 rounded-full border-2 border-background-dark transition-transform duration-300 hover:scale-110 hover:z-10" src="./gege.jpg"/>
+                        <img alt="Portrait of another trader" class="size-8 rounded-full border-2 border-background-dark transition-transform duration-300 hover:scale-110 hover:z-10" src="./gigi.jpg"/>
+                    </div>
+                    <span class="text-sm text-slate-500">Rejoint par +136 traders cette année</span>
+                </div>
+            </div>
+            
+            <!-- Hero Image avec animations -->
+            <div class="relative group mt-8 lg:mt-0 animate-scale-in">
+                <div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-75 group-hover:scale-100 transition-transform duration-700"></div>
+                <div class="relative rounded-2xl overflow-hidden border border-border-dark bg-card-dark aspect-square lg:aspect-[4/5] hover-lift">
+                    <img alt="Professional trader monitoring gold market charts" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 gallery-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0fDBkf6qtXt_sixYFIMh7NGbUXfWvLd-_gMQrXWGExwBeWL6xN0zh8muOd2v8wT1HaSE0ax6kZ-w_v7jDYtVkdjL8yWHq36jUQ_p8nWSM-XuJ1utLRBmtHjDCSnOK0ium6oRTfBSDLJBTzgzvy6EFyMDMxsOpIcM_dDHIBYvyxV84f4_bL_64JsuFj0zDAmfQlDkCuj4r7QcVV1dcR09O-QDv1FDSnpT6RFXSPNVl_RV9YYOBY9dsOLxH7mf_8UhKSAgrc-Zl4BCX"/>
+                    <div class="absolute bottom-4 left-4 right-4 p-4 md:p-6 glassmorphic rounded-xl border border-white/10 backdrop-blur-md">
+                        <p class="text-primary font-bold mb-1 text-sm md:text-base">Trader - Analyste - Formateur</p>
+                        <p class="text-white font-bold md:text-lg">Charbel Hade - Fondateur</p>
+                        <p class="text-slate-400 text-xs md:text-sm italic">"Le marché ne reconnait pas les experts, il reconnait les disciplinés."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="section-padding py-16 md:py-24 px-4 sm:px-6 relative overflow-hidden bg-background-dark scroll-fade-in" id="story">
+        <div class="absolute top-1/2 left-0 -translate-y-1/2 w-64 h-64 bg-primary/5 blur-[100px] rounded-full pointer-events-none animate-pulse"></div>
+        
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-8 md:gap-16 items-center">
+                <!-- Image avec animation -->
+                <div class="lg:col-span-5 relative animate-slide-up">
+                    <div class="aspect-[3/4] rounded-2xl md:rounded-3xl overflow-hidden border border-border-dark relative z-10 hover-lift">
+                        <img alt="Nicolas V. Founder of Gold Academie" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 gallery-image" src="./hade 2.jpg"/>
+                    </div>
+                    
+                    <!-- Stats Desktop avec animation -->
+                    <div class="absolute -bottom-6 -right-6 z-20 hidden md:block animate-slide-up" style="animation-delay: 0.2s;">
+                        <div class="bg-card-dark border border-primary/30 p-6 rounded-2xl shadow-2xl space-y-4 backdrop-blur-sm hover-lift">
+                            <div class="text-center">
+                                <div class="text-2xl md:text-3xl font-black text-primary">5+</div>
+                                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Années d'Expérience</div>
+                            </div>
+                            <div class="h-px bg-border-dark w-full"></div>
+                            <div class="text-center">
+                                <div class="text-2xl md:text-3xl font-black text-primary">€200.000+</div>
+                                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Capital Sous Gestion</div>
+                            </div>
+                            <div class="h-px bg-border-dark w-full"></div>
+                            <div class="text-center">
+                                <div class="text-2xl md:text-3xl font-black text-primary">570+</div>
+                                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Traders Accompagnés</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Content avec animations -->
+                <div class="lg:col-span-7 space-y-6 md:space-y-8 animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="space-y-3 md:space-y-4">
+                        <span class="font-serif italic text-primary text-xl md:text-2xl animate-fade-in">Parcours de Charbel Hade</span>
+                        <h2 class="text-3xl md:text-4xl lg:text-6xl font-black text-white leading-tight uppercase animate-slide-up">
+                            Derrière les graphiques, <br/>
+                            <span class="text-primary italic font-serif normal-case font-medium">une réalité sans filtre.</span>
+                        </h2>
+                    </div>
+                    
+                    <!-- Texte avec animation progressive -->
+                    <div class="space-y-4 text-slate-400 leading-relaxed font-light text-base md:text-lg">
+                        <p class="first-letter:text-4xl md:first-letter:text-5xl first-letter:font-serif first-letter:text-primary first-letter:mr-2 md:first-letter:mr-3 first-letter:float-left animate-fade-in">
+                            Comme beaucoup d'entre vous, j'ai commencé avec un rêve et quelques centaines d'euros. Mes premières années n'ont été qu'une suite de frustrations : comptes brûlés, nuits blanches devant les écrans et cette sensation insupportable de ne rien comprendre aux mouvements du marché. 
+                        </p>
+                        <p class="animate-fade-in" style="animation-delay: 0.1s;">
+                            Le déclic est survenu quand j'ai arrêté de chercher le "prochain indicateur miracle" pour me concentrer exclusivement sur l'actif le plus noble et le plus technique : <strong class="text-white font-semibold">l'Or (XAUUSD)</strong>.
+                        </p>
+                        <p class="animate-fade-in" style="animation-delay: 0.2s;">
+                            En étudiant les empreintes institutionnelles et en développant une discipline de fer, j'ai transformé mon trading d'un pari risqué en une véritable entreprise de précision. Aujourd'hui, ma mission avec Gold Academie est de vous aider à générer au moins 1000€ par mois avec le marché de l'or.
+                        </p>
+                    </div>
+                    
+                    <!-- Signature et stats mobile avec animations -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 md:gap-8 pt-4 animate-fade-in" style="animation-delay: 0.3s;">
+                        <div class="space-y-1">
+                            <div class="signature-font text-3xl md:text-4xl text-primary opacity-90 tracking-tighter">Charbel Hade.</div>
+                            <div class="text-xs uppercase tracking-[0.2em] font-bold text-slate-500">Fondateur Gold Academie</div>
+                        </div>
+                        
+                        <!-- Stats Mobile avec animation -->
+                        <div class="flex items-center gap-4 md:hidden animate-slide-up">
+                            <div class="flex flex-col border-l border-primary/30 pl-4">
+                                <span class="text-primary font-black text-lg">5+ Ans</span>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase">Expérience</span>
+                            </div>
+                            <div class="flex flex-col border-l border-primary/30 pl-4">
+                                <span class="text-primary font-black text-lg">€200.000+</span>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase">Géré</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Gold Section -->
+    <section class="section-padding py-16 md:py-24 px-4 sm:px-6 bg-card-dark/30 scroll-fade-in">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 animate-slide-up">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white mb-4 md:mb-6 uppercase">Pourquoi le marché de l'or est votre meilleure opportunité ?</h2>
+                <p class="text-slate-400 text-sm md:text-base animate-fade-in" style="animation-delay: 0.1s;">Le marché de l'or (XAUUSD) offre une liquidité et une structure technique inégalées, contrairement aux indices volatils ou aux cryptos imprévisibles.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Card 1 avec animation -->
+                <div class="p-6 md:p-8 rounded-2xl border border-red-500/20 bg-red-500/5 group hover:border-red-500/40 transition-all duration-300 hover-lift animate-slide-up" style="animation-delay: 0.1s;">
+                    <span class="material-symbols-outlined text-red-500 mb-4 scale-125 transition-transform duration-300 group-hover:scale-150">trending_down</span>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-3">Frustrations Actuelles</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Marre des stop-loss touchés par "bruit de marché" et des signaux contradictoires sur des actifs trop corrélés.</p>
+                </div>
+                
+                <!-- Card 2 avec animation (centrale) -->
+                <div class="p-6 md:p-8 rounded-2xl border border-primary/20 bg-primary/5 group hover:border-primary/40 transition-all duration-300 md:scale-105 shadow-2xl hover-lift animate-slide-up" style="animation-delay: 0.2s;">
+                    <span class="material-symbols-outlined text-primary mb-4 scale-125 transition-transform duration-300 group-hover:scale-150">verified</span>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-3">Stabilité & Structure</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">L'or suit des cycles institutionnels précis. Une fois la structure comprise, le marché devient un livre ouvert.</p>
+                </div>
+                
+                <!-- Card 3 avec animation -->
+                <div class="p-6 md:p-8 rounded-2xl border border-primary/20 bg-primary/5 group hover:border-primary/40 transition-all duration-300 hover-lift animate-slide-up" style="animation-delay: 0.3s;">
+                    <span class="material-symbols-outlined text-primary mb-4 scale-125 transition-transform duration-300 group-hover:scale-150">payments</span>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-3">Indépendance Totale</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Générez des profits constants avec une seule session de trading par jour. Ne soyez plus esclave des écrans.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Method Section -->
+    <section class="section-padding py-16 md:py-24 px-4 sm:px-6 scroll-fade-in" id="method">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-8 md:gap-16 items-center">
+                <!-- Content avec animations -->
+                <div class="lg:w-1/2 space-y-6 animate-slide-up">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+                        LA MÉTHODE GOLD ACADEMIE : <br/>
+                        <span class="text-primary">LES 4 PILIERS DU SUCCÈS</span>
+                    </h2>
+                    <p class="text-slate-400 leading-relaxed text-base md:text-lg">
+                        Notre système n'est pas une simple "stratégie", c'est un écosystème complet qui transforme votre vision du trading.
+                    </p>
+                    
+                    <!-- Piliers avec animations progressives -->
+                    <div class="space-y-3 md:space-y-4 pt-4">
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-all duration-300 animate-slide-up" style="animation-delay: 0.1s;">
+                            <div class="size-8 md:size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 text-sm md:text-base transition-transform duration-300 group-hover:scale-110">1</div>
+                            <div>
+                                <h4 class="text-white font-bold text-base md:text-lg">Analyse Institutionnelle</h4>
+                                <p class="text-sm text-slate-400">Repérez les empreintes des grandes banques sur le XAUUSD avant que le mouvement n'explose.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-all duration-300 animate-slide-up" style="animation-delay: 0.2s;">
+                            <div class="size-8 md:size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 text-sm md:text-base transition-transform duration-300 group-hover:scale-110">2</div>
+                            <div>
+                                <h4 class="text-white font-bold text-base md:text-lg">Gestion du Risque (MM)</h4>
+                                <p class="text-sm text-slate-400">Le calcul exact de votre exposition pour ne jamais mettre votre capital en péril, même en série de pertes.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-all duration-300 animate-slide-up" style="animation-delay: 0.3s;">
+                            <div class="size-8 md:size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 text-sm md:text-base transition-transform duration-300 group-hover:scale-110">3</div>
+                            <div>
+                                <h4 class="text-white font-bold text-base md:text-lg">Psychologie d'Élite</h4>
+                                <p class="text-sm text-slate-400">Maîtrisez le FOMO et l'anxiété grâce à nos protocoles de neutralité émotionnelle.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-white/5 transition-all duration-300 animate-slide-up" style="animation-delay: 0.4s;">
+                            <div class="size-8 md:size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 text-sm md:text-base transition-transform duration-300 group-hover:scale-110">4</div>
+                            <div>
+                                <h4 class="text-white font-bold text-base md:text-lg">Exécution Live</h4>
+                                <p class="text-sm text-slate-400">Appliquez la théorie en temps réel avec nos sessions de trading quotidiennes sur Discord.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Images Grid avec animations -->
+                <div class="lg:w-1/2 grid grid-cols-2 gap-3 md:gap-4 mt-8 lg:mt-0">
+                    <div class="space-y-3 md:space-y-4">
+                        <img alt="Stock market growth chart on tablet" class="rounded-xl md:rounded-2xl border border-border-dark grayscale hover:grayscale-0 transition-all duration-500 hover-lift gallery-image animate-slide-up" style="animation-delay: 0.1s;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByLd3AY1Q2V5ZheK1zigJJlCANMH-RsZGHhB-BI84_iPBOE-j9zXXQT8-V2DV1tmkX8ei4K_sU7YfvEPX7kL6ZgI-__vzMWlDJjU5Pd49Ou2NwVI0uhRcn9ssu8zAyhrg99ikEJ3lSJtqbXRiWM0PdQqtoAu4EtxxjdmImsAzWOZzaiZCYU81QnW4Ix-ZqhcHJpgiQz5Eovh50lEz5D-kfV-ptOnVw-ZAdqvJYVSnhbNgfCFlZwETv0FDdKg_qNeZskgUTbZCNg8ys"/>
+                        <img alt="Abstract gold bars 3D render" class="rounded-xl md:rounded-2xl border border-border-dark grayscale hover:grayscale-0 transition-all duration-500 hover-lift gallery-image animate-slide-up" style="animation-delay: 0.2s;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBZe_9D9skURIjYhlR1J60_TfH8nT94K_Po91T0sx9oUsPbAjEfzns1n6dVnJYueZZtumSFWeCI4Rdu2-ZMCvuWH9V2cG8FeFrg8-8DQBT6htydAxlcjK8V52O868OxiB7IRJB8dkIyrPMgmmR7toOSNo2q63G8Y7e9Dxp2Tn_azMmRexsNOPbN5V3nnHHkAvwdZFFuErPHkIGIkGmDBM8qnc0bzcRldajFby2nodePsKoulSBycpx5lD0ct-yfoUFVCjluNLERNXX"/>
+                    </div>
+                    <div class="space-y-3 md:space-y-4 pt-8 md:pt-12">
+                        <img alt="Data analytics on multiple monitors" class="rounded-xl md:rounded-2xl border border-border-dark grayscale hover:grayscale-0 transition-all duration-500 hover-lift gallery-image animate-slide-up" style="animation-delay: 0.3s;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsYxZbx0qmoJ-dxq6eHXnpRlsIgzXYUcO2JQaiAHtntu43-X5n3PmVPdmdDxUCx0aedudQFIlmR17EqRZe6jJ37-4iZ152CRB7B75cqppJbb8c5Gxq10lqfXYhCsqbJzVL32H-1zK2aUXss3YEJu-_dWtNDhRtQq3n9ChmezlFitIEK20AtlSoexSDpIYbzNwD3R7pRnW08nIpXrTGmLDFTjh27QCbC0BgVyPJ7FuNp42QbQChuhWcfLOu-20Y28QlcyJQNgY3FLjF"/>
+                        <img alt="Modern dark office setup for trading" class="rounded-xl md:rounded-2xl border border-border-dark grayscale hover:grayscale-0 transition-all duration-500 hover-lift gallery-image animate-slide-up" style="animation-delay: 0.4s;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPrwLej-eAA1zBpSrUzACwfive3P4Mz-StjHBa74K3AYqrPaRcK9NZiQ1YOSzUlvtgsNck7RqRbfN4XY0guFKSPmmQLG-XKMLV9N1deZjrZIiAKWK5kTgvUnfeE-EvR_bQ0dKQVg7FqYne-02ASO-Jz5rpndobTKfMmh3geQqnjMf32wrXFxDkkV1MvYnpctyf0Q1yDLudx6NGCDH_JsW4w6cOGMejIBGroJZWgH1BvVI2MVzNX2FfqZxS1nr0hpBZF0BgkeadQ_vj"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="section-padding py-16 md:py-24 px-4 sm:px-6 bg-dark-gradient scroll-fade-in" id="proof">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-center text-2xl md:text-3xl lg:text-4xl font-extrabold text-white mb-8 md:mb-16 underline decoration-primary underline-offset-8 uppercase animate-slide-up">
+                Résultats de la communauté
+            </h2>
+            
+            <!-- Results Grid avec animations -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12 md:mb-16">
+                <!-- Result 1 -->
+                <div class="bg-card-dark border border-border-dark rounded-xl p-4 hover:border-primary/50 transition-all duration-300 hover-lift animate-slide-up" style="animation-delay: 0.1s;">
+                    <img alt="Profitable trading account balance screenshot" class="w-full h-32 md:h-40 object-cover rounded-lg mb-4 gallery-image" src="./fev1.jpg"/>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-500">Membre: Cédric A.</span>
+                        <span class="text-primary font-bold">+700€ (Day 4)</span>
+                    </div>
+                </div>
+                
+                <!-- Result 2 -->
+                <div class="bg-card-dark border border-border-dark rounded-xl p-4 hover:border-primary/50 transition-all duration-300 hover-lift animate-slide-up" style="animation-delay: 0.2s;">
+                    <img alt="Metatrader chart showing winning trade entry" class="w-full h-32 md:h-40 object-cover rounded-lg mb-4 gallery-image" src="./Fev 2.jpg"/>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-500">Membre: Brice H.</span>
+                        <span class="text-primary font-bold">+2500€ (Semaine 4)</span>
+                    </div>
+                </div>
+                
+                <!-- Result 3 -->
+                <div class="bg-card-dark border border-border-dark rounded-xl p-4 hover:border-primary/50 transition-all duration-300 hover-lift animate-slide-up" style="animation-delay: 0.3s;">
+                    <img alt="Close up of digital wallet growth" class="w-full h-32 md:h-40 object-cover rounded-lg mb-4 gallery-image" src="./Fev 3.jpg"/>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-500">Membre: Ange D.</span>
+                        <span class="text-primary font-bold">+3,200€ (Semaine 4)</span>
+                    </div>
+                </div>
+                
+                <!-- Result 4 -->
+                <div class="bg-card-dark border border-border-dark rounded-xl p-4 hover:border-primary/50 transition-all duration-300 hover-lift animate-slide-up" style="animation-delay: 0.4s;">
+                    <img alt="Stock market candle stick green trend" class="w-full h-32 md:h-40 object-cover rounded-lg mb-4 gallery-image" src="./Fev 5.jpg"/>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-500">Membre: Charles S.</span>
+                        <span class="text-primary font-bold">+12% (Semaine 4)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Comparison Table avec animation -->
+            <div class="max-w-4xl mx-auto overflow-hidden rounded-xl md:rounded-2xl border border-border-dark animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-card-dark">
+                                <th class="p-4 md:p-6 text-slate-300 font-bold uppercase tracking-wider text-sm">Caractéristique</th>
+                                <th class="p-4 md:p-6 text-red-400 font-bold uppercase tracking-wider text-sm">Trader Amateur</th>
+                                <th class="p-4 md:p-6 text-primary font-bold uppercase tracking-wider text-sm">Trader Gold Academie</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border-dark">
+                            <tr class="transition-colors duration-300 hover:bg-white/5">
+                                <td class="p-4 md:p-6 font-medium text-slate-300 text-sm md:text-base">Approche</td>
+                                <td class="p-4 md:p-6 text-slate-400 text-sm md:text-base">Instinctive & Émotionnelle</td>
+                                <td class="p-4 md:p-6 text-white font-bold text-sm md:text-base">Systématique & Froide</td>
+                            </tr>
+                            <tr class="transition-colors duration-300 hover:bg-white/5">
+                                <td class="p-4 md:p-6 font-medium text-slate-300 text-sm md:text-base">Gestion de Risque</td>
+                                <td class="p-4 md:p-6 text-slate-400 text-sm md:text-base">Hasardeuse / "All-in"</td>
+                                <td class="p-4 md:p-6 text-white font-bold text-sm md:text-base">Stricte (0.5% - 1% par trade)</td>
+                            </tr>
+                            <tr class="transition-colors duration-300 hover:bg-white/5">
+                                <td class="p-4 md:p-6 font-medium text-slate-300 text-sm md:text-base">Analyse</td>
+                                <td class="p-4 md:p-6 text-slate-400 text-sm md:text-base">Trop d'indicateurs</td>
+                                <td class="p-4 md:p-6 text-white font-bold text-sm md:text-base">Price Action Pur (SMC/ICT)</td>
+                            </tr>
+                            <tr class="transition-colors duration-300 hover:bg-white/5">
+                                <td class="p-4 md:p-6 font-medium text-slate-300 text-sm md:text-base">Résultats</td>
+                                <td class="p-4 md:p-6 text-slate-400 text-sm md:text-base">Montagnes russes</td>
+                                <td class="p-4 md:p-6 text-white font-bold text-sm md:text-base">Croissance Stable & Long-terme</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trading Gallery Section - AMÉLIORÉE avec images dans les popups -->
+    <section class="section-padding py-16 md:py-24 px-4 sm:px-6 bg-background-dark scroll-fade-in" id="trading-gallery">
+        <div class="max-w-7xl mx-auto">
+            <!-- En-tête -->
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 animate-slide-up">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-bold uppercase tracking-widest mb-6">
+                    <span class="material-symbols-outlined text-base">verified</span>
+                    GALERIE DES RÉSULTATS
+                </div>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 animate-fade-in">
+                    <span class="text-primary">RÉSULTATS RÉELS</span> <br class="hidden md:block"/>
+                    SUR L'OR
+                </h2>
+                <p class="text-slate-400 text-lg md:text-xl leading-relaxed animate-fade-in" style="animation-delay: 0.1s;">
+                    Une collection de mes trades les plus significatifs. Cliquez sur une image pour voir les détails.
+                </p>
+            </div>
+
+            <!-- Statistiques en tête -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12 md:mb-16">
+                <div class="bg-card-dark/50 backdrop-blur-sm border border-border-dark rounded-2xl p-6 text-center hover:border-primary/30 transition-all duration-300 hover:scale-[1.02] animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="text-3xl md:text-4xl font-black text-primary mb-2">47</div>
+                    <div class="text-sm text-slate-400 uppercase tracking-widest font-medium">Trades documentés</div>
+                </div>
+                <div class="bg-card-dark/50 backdrop-blur-sm border border-border-dark rounded-2xl p-6 text-center hover:border-primary/30 transition-all duration-300 hover:scale-[1.02] animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="text-3xl md:text-4xl font-black text-primary mb-2">€42,850</div>
+                    <div class="text-sm text-slate-400 uppercase tracking-widest font-medium">Profit total</div>
+                </div>
+                <div class="bg-card-dark/50 backdrop-blur-sm border border-border-dark rounded-2xl p-6 text-center hover:border-primary/30 transition-all duration-300 hover:scale-[1.02] animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="text-3xl md:text-4xl font-black text-primary mb-2">79.3%</div>
+                    <div class="text-sm text-slate-400 uppercase tracking-widest font-medium">Taux de réussite</div>
+                </div>
+                <div class="bg-card-dark/50 backdrop-blur-sm border border-border-dark rounded-2xl p-6 text-center hover:border-primary/30 transition-all duration-300 hover:scale-[1.02] animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="text-3xl md:text-4xl font-black text-primary mb-2">1:3.8</div>
+                    <div class="text-sm text-slate-400 uppercase tracking-widest font-medium">RR moyen</div>
+                </div>
+            </div>
+
+            <!-- Navigation de la galerie -->
+            <div class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8 md:mb-12" id="gallery-filter">
+                <button class="px-4 py-2 rounded-lg bg-primary text-background-dark font-bold transition-all duration-300 active:scale-95 hover:scale-105" onclick="filterGallery('all')" data-filter="all">
+                    Tous
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-card-dark border border-border-dark text-white hover:bg-primary hover:text-background-dark transition-all duration-300 active:scale-95 hover:scale-105" onclick="filterGallery('swing')" data-filter="swing">
+                    Swing Trades
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-card-dark border border-border-dark text-white hover:bg-primary hover:text-background-dark transition-all duration-300 active:scale-95 hover:scale-105" onclick="filterGallery('day')" data-filter="day">
+                    Day Trades
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-card-dark border border-border-dark text-white hover:bg-primary hover:text-background-dark transition-all duration-300 active:scale-95 hover:scale-105" onclick="filterGallery('scalping')" data-filter="scalping">
+                    Scalping
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-card-dark border border-border-dark text-white hover:bg-primary hover:text-background-dark transition-all duration-300 active:scale-95 hover:scale-105" onclick="filterGallery('performance')" data-filter="performance">
+                    Performances
+                </button>
+            </div>
+
+            <!-- Galerie principale -->
+            <div class="mb-12 md:mb-16" id="gallery-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Trade 1 - Featured -->
+                    <div class="lg:col-span-2 relative group cursor-pointer gallery-item" data-filter="swing" onclick="openModal('modal1')">
+                        <div class="relative overflow-hidden rounded-2xl md:rounded-3xl border-2 border-primary/30 hover:border-primary transition-all duration-500 bg-gradient-to-br from-primary/10 to-primary/5 min-h-[300px] flex items-center justify-center hover-lift">
+                            <!-- Image ajoutée ici -->
+                            <img alt="Trade Swing +2,450€" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-500" src="./Fev11.jpg">
+                            <div class="text-center p-8 relative z-10">
+                                <div class="text-6xl md:text-8xl font-black text-primary/30 mb-4">XAUUSD</div>
+                                <div class="text-white text-2xl md:text-3xl font-bold mb-2">Trade Swing +4500€</div>
+                                <div class="text-slate-400">Setup institutionnel parfait</div>
+                            </div>
+                            
+                            <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-black/90 via-black/40 to-transparent">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <span class="inline-flex items-center gap-1 px-3 py-1 bg-green-500/20 text-green-400 text-xs font-bold rounded-full">
+                                            <span class="relative flex h-2 w-2">
+                                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                                <span class="relative inline-flex rounded-full h-2 w-2 bg-green-400"></span>
+                                            </span>
+                                            BEST TRADE
+                                        </span>
+                                        <span class="text-xs text-slate-400">15 Mars 2024</span>
+                                    </div>
+                                    <span class="material-symbols-outlined text-white/60 group-hover:text-primary transition-colors duration-300">
+                                        zoom_in
+                                    </span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl md:text-3xl font-black text-white mb-2">+2,450€</h3>
+                                    <p class="text-slate-300 font-medium">XAUUSD - Swing Trade Premium</p>
+                                    <p class="text-sm text-slate-400 mt-2">Setup SMC sur zone de liquidité institutionnelle</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trade 2 -->
+                    <div class="relative group cursor-pointer gallery-item" data-filter="day" onclick="openModal('modal2')">
+                        <div class="relative overflow-hidden rounded-2xl border border-border-dark hover:border-primary/50 transition-all duration-500 min-h-[300px] bg-gradient-to-br from-green-500/10 to-primary/5 flex items-center justify-center hover-lift">
+                            <!-- Image ajoutée ici -->
+                            <img alt="Day Trade +1,875€" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-500" src="./Fev10.jpg">
+                            <div class="text-center p-6 relative z-10">
+                                <div class="text-4xl md:text-5xl font-black text-primary/30 mb-3">DAY</div>
+                                <div class="text-white text-xl font-bold mb-2">Day Trade +1000€</div>
+                                <div class="text-slate-400 text-sm">Entrée parfaite</div>
+                            </div>
+                            
+                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 bg-green-500/20 text-green-400 text-xs font-bold rounded-full">
+                                        GAGNANT
+                                    </span>
+                                    <span class="material-symbols-outlined text-white/60 group-hover:text-primary transition-colors duration-300 text-sm">
+                                        zoom_in
+                                    </span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-black text-white mb-1">+1,875€</h3>
+                                    <p class="text-sm text-slate-300">Day Trade - Entrée parfaite</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trade 3 -->
+                    <div class="relative group cursor-pointer gallery-item" data-filter="performance" onclick="openModal('modal3')">
+                        <div class="relative overflow-hidden rounded-2xl border border-border-dark hover:border-primary/50 transition-all duration-500 min-h-[300px] bg-gradient-to-br from-blue-500/10 to-primary/5 flex items-center justify-center hover-lift">
+                            <!-- Image ajoutée ici -->
+                            <img alt="Performance +14,320€" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-500" src="./Fev 9.jpg">
+                            <div class="text-center p-6 relative z-10">
+                                <div class="text-4xl md:text-5xl font-black text-primary/30 mb-3">MARS</div>
+                                <div class="text-white text-xl font-bold mb-2">Performance +1200€</div>
+                                <div class="text-slate-400 text-sm">Mois record</div>
+                            </div>
+                            
+                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 bg-primary/20 text-primary text-xs font-bold rounded-full">
+                                        MOIS RECORD
+                                    </span>
+                                    <span class="material-symbols-outlined text-white/60 group-hover:text-primary transition-colors duration-300 text-sm">
+                                        zoom_in
+                                    </span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-black text-white mb-1">+14,320€</h3>
+                                    <p class="text-sm text-slate-300">Performance Mars 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trade 4 -->
+                    <div class="relative group cursor-pointer gallery-item" data-filter="scalping" onclick="openModal('modal4')">
+                        <div class="relative overflow-hidden rounded-2xl border border-border-dark hover:border-primary/50 transition-all duration-500 min-h-[300px] bg-gradient-to-br from-purple-500/10 to-primary/5 flex items-center justify-center hover-lift">
+                            <!-- Image ajoutée ici -->
+                            <img alt="Scalping +850€" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-500" src="./Fev8.jpg">
+                            <div class="text-center p-6 relative z-10">
+                                <div class="text-4xl md:text-5xl font-black text-primary/30 mb-3">SCALP</div>
+                                <div class="text-white text-xl font-bold mb-2">Scalping +1000€</div>
+                                <div class="text-slate-400 text-sm">15 minutes</div>
+                            </div>
+                            
+                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 bg-green-500/20 text-green-400 text-xs font-bold rounded-full">
+                                        SCALPING
+                                    </span>
+                                    <span class="material-symbols-outlined text-white/60 group-hover:text-primary transition-colors duration-300 text-sm">
+                                        zoom_in
+                                    </span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-black text-white mb-1">+850€</h3>
+                                    <p class="text-sm text-slate-300">Scalping - 15 minutes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trade 5 -->
+                    <div class="relative group cursor-pointer gallery-item" data-filter="swing" onclick="openModal('modal5')">
+                        <div class="relative overflow-hidden rounded-2xl border border-border-dark hover:border-primary/50 transition-all duration-500 min-h-[300px] bg-gradient-to-br from-orange-500/10 to-primary/5 flex items-center justify-center hover-lift">
+                            <!-- Image ajoutée ici -->
+                            <img alt="Trade +3,200€" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-500" src="./Fev7.jpg">
+                            <div class="text-center p-6 relative z-10">
+                                <div class="text-4xl md:text-5xl font-black text-primary/30 mb-3">FVG</div>
+                                <div class="text-white text-xl font-bold mb-2">Trade +1200€</div>
+                                <div class="text-slate-400 text-sm">Zone premium</div>
+                            </div>
+                            
+                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 bg-green-500/20 text-green-400 text-xs font-bold rounded-full">
+                                        INSTITUTIONNEL
+                                    </span>
+                                    <span class="material-symbols-outlined text-white/60 group-hover:text-primary transition-colors duration-300 text-sm">
+                                        zoom_in
+                                    </span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-black text-white mb-1">+3,200€</h3>
+                                    <p class="text-sm text-slate-300">Trade FVG - Zone premium</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Témoignage + CTA -->
+            <div class="bg-gradient-to-br from-card-dark via-background-dark to-primary/5 border border-border-dark rounded-3xl p-8 md:p-12 animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="size-14 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary">auto_awesome</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl md:text-3xl font-black text-white">Chaque trade a une histoire</h3>
+                                <p class="text-primary font-medium">Découvrez la stratégie derrière chaque profit</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                <div>
+                                    <h4 class="text-white font-bold">Analyse détaillée</h4>
+                                    <p class="text-slate-400 text-sm">Pour chaque capture, je montre exactement pourquoi j'ai pris le trade</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                <div>
+                                    <h4 class="text-white font-bold">Gestion du risque</h4>
+                                    <p class="text-slate-400 text-sm">Voyez comment je protège mon capital à chaque transaction</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                <div>
+                                    <h4 class="text-white font-bold">Psychologie réelle</h4>
+                                    <p class="text-slate-400 text-sm">Les émotions et décisions derrière chaque prise de position</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-card-dark/50 border border-border-dark rounded-2xl p-6 md:p-8 hover-lift transition-all duration-300">
+                        <div class="text-center mb-6">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-4">workspace_premium</span>
+                            <h4 class="text-xl font-bold text-white mb-2">Accès complet à la galerie</h4>
+                            <p class="text-slate-400">Dans l'académie, chaque trade est analysé en détail</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-300">+100 captures d'écran</span>
+                                <span class="text-primary font-bold">✓ INCLUS</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-300">Analyses vidéo détaillées</span>
+                                <span class="text-primary font-bold">✓ INCLUS</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-300">Journal de trading live</span>
+                                <span class="text-primary font-bold">✓ INCLUS</span>
+                            </div>
+                        </div>
+                        
+                        <a href="#pricing" class="w-full mt-6 px-6 py-4 bg-primary text-background-dark font-black rounded-xl hover:scale-[1.02] transition-transform duration-300 gold-glow flex items-center justify-center gap-2 hover-lift">
+                            <span class="material-symbols-outlined">visibility</span>
+                            VOIR TOUS MES TRADES
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Section -->
+    <section class="section-padding py-16 md:py-24 px-4 sm:px-6 scroll-fade-in" id="program">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-center text-3xl md:text-4xl font-extrabold text-white mb-4 italic uppercase animate-slide-up">
+                L'offre complète
+            </h2>
+            <p class="text-center text-slate-400 mb-12 md:mb-16 animate-fade-in" style="animation-delay: 0.1s;">
+                Tout ce dont vous avez besoin pour passer de 0 à trader financé.
+            </p>
+            
+            <!-- Modules Grid avec animations -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Module 1 -->
+                <div class="bg-card-dark p-6 md:p-8 rounded-2xl border border-border-dark hover:border-primary/30 transition-all duration-300 group hover-lift animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="size-10 md:size-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="material-symbols-outlined">menu_book</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-4">Module 1: Fondations Or</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs text-primary">check_circle</span>
+                            Pourquoi l'or est unique
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs text-primary">check_circle</span>
+                            Configuration des outils (MT4/5)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs text-primary">check_circle</span>
+                            Lecture de bougies institutionnelles
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Module 2 -->
+                <div class="bg-card-dark p-6 md:p-8 rounded-2xl border border-primary/40 bg-primary/5 hover:border-primary/60 transition-all duration-300 group relative hover-lift animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="absolute top-4 right-4 text-[10px] font-bold bg-primary text-background-dark px-2 py-1 rounded animate-pulse">VITAL</div>
+                    <div class="size-10 md:size-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="material-symbols-outlined">strategy</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-4">Module 2: La Stratégie Gold</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs text-primary">check_circle</span>
+                            Le concept Smart Money (SMC)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs text-primary">check_circle</span>
+                            Entrées à haute probabilité (RR 1:5+)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs text-primary">check_circle</span>
+                            Filtrage des faux signaux
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Module 3 -->
+                <div class="bg-card-dark p-6 md:p-8 rounded-2xl border border-border-dark hover:border-primary/30 transition-all duration-300 group hover-lift animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="size-10 md:size-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <span class="material-symbols-outlined">psychology</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-4">Module 3: Le Mindset Pro</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs text-primary">check_circle</span>
+                            Vaincre la peur de perdre
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs text-primary">check_circle</span>
+                            Routine de performance matinale
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs text-primary">check_circle</span>
+                            Tenir un journal de trading pro
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bonus Section avec animation -->
+            <div class="mt-12 bg-primary/10 border-2 border-dashed border-primary/30 rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="flex items-center gap-4 md:gap-6">
+                    <div class="size-14 md:size-20 bg-primary rounded-xl md:rounded-2xl flex items-center justify-center shrink-0 animate-pulse">
+                        <span class="material-symbols-outlined text-background-dark text-2xl md:text-4xl">card_giftcard</span>
+                    </div>
+                    <div>
+                        <h4 class="text-xl md:text-2xl font-black text-white italic uppercase">Bonus exclusifs</h4>
+                        <p class="text-slate-400 text-sm md:text-base">Accès à mes signaux privés pendant 6 mois.</p>
+                    </div>
+                </div>
+                <div class="text-center md:text-right">
+                    <span class="block text-slate-500 line-through text-base md:text-lg">Valeur: 2000€+</span>
+                    <span class="block text-primary font-black text-xl md:text-2xl uppercase animate-pulse">Inclus gratuitement</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section-padding py-16 md:py-24 px-4 sm:px-6 bg-background-dark scroll-fade-in" id="pricing">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-card-dark border-2 border-primary rounded-2xl md:rounded-[2rem] p-6 md:p-10 lg:p-16 relative overflow-hidden text-center gold-glow animate-scale-in">
+                <!-- Decoration -->
+                <div class="absolute top-0 right-0 p-4 md:p-8 opacity-10">
+                    <span class="material-symbols-outlined text-6xl md:text-[120px] text-primary animate-spin-slow">stars</span>
+                </div>
+                
+                <h2 class="text-white text-2xl md:text-3xl font-extrabold mb-2 uppercase animate-slide-up">Devenez un trader d'élite</h2>
+                <p class="text-slate-400 mb-8 md:mb-10 animate-fade-in" style="animation-delay: 0.1s;">Rejoignez l'académie aujourd'hui et recevez l'accès immédiat.</p>
+                
+                <!-- Pricing avec animation -->
+                <div class="mb-8 md:mb-10 animate-scale-in" style="animation-delay: 0.2s;">
+                    <span class="text-slate-500 text-lg md:text-2xl line-through mr-4">1 497€</span>
+                    <span class="text-primary text-5xl md:text-7xl font-black tracking-tighter animate-pulse">100€</span>
+                    <p class="text-slate-400 mt-2 text-sm">Paiement unique (Accès à vie)</p>
+                </div>
+                
+                <!-- Features avec animations -->
+                <div class="grid sm:grid-cols-2 gap-3 md:gap-4 max-w-xl mx-auto mb-8 md:mb-10">
+                    <div class="flex items-center gap-2 md:gap-3 text-slate-300 text-sm md:text-base animate-fade-in" style="animation-delay: 0.3s;">
+                        <span class="material-symbols-outlined text-primary text-sm md:text-base">check</span> 50+ Vidéos HD
+                    </div>
+                    <div class="flex items-center gap-2 md:gap-3 text-slate-300 text-sm md:text-base animate-fade-in" style="animation-delay: 0.35s;">
+                        <span class="material-symbols-outlined text-primary text-sm md:text-base">check</span> Lives Quotidiens
+                    </div>
+                    <div class="flex items-center gap-2 md:gap-3 text-slate-300 text-sm md:text-base animate-fade-in" style="animation-delay: 0.4s;">
+                        <span class="material-symbols-outlined text-primary text-sm md:text-base">check</span> Stratégie Clé en Main
+                    </div>
+                    <div class="flex items-center gap-2 md:gap-3 text-slate-300 text-sm md:text-base animate-fade-in" style="animation-delay: 0.45s;">
+                        <span class="material-symbols-outlined text-primary text-sm md:text-base">check</span> Support 24/7
+                    </div>
+                </div>
+                
+                <!-- CTA Button avec animation -->
+                <button class="w-full py-4 md:py-6 bg-gold-gradient text-background-dark text-lg md:text-xl font-black rounded-xl md:rounded-2xl hover:scale-[1.02] transition-transform duration-300 shadow-xl mb-6 animate-slide-up" style="animation-delay: 0.3s;">
+                   <a href="https://tally.so/r/gDMDe4">REJOINDRE L'ACADÉMIE MAINTENANT</a> 
+                </button>
+                
+                <!-- Trust Badges avec animation -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-8 mt-4 animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-green-500 text-sm md:text-base">verified_user</span>
+                        <span class="text-xs text-slate-400">Paiement 100% Sécurisé</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-sm md:text-base">workspace_premium</span>
+                        <span class="text-xs text-slate-400">Garantie Satisfaction 14 Jours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding py-16 md:py-24 px-4 sm:px-6 scroll-fade-in" id="faq">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-white mb-8 md:mb-12 uppercase animate-slide-up">
+                Foire aux questions
+            </h2>
+            
+            <div class="space-y-3 md:space-y-4">
+                <!-- FAQ 1 -->
+                <details class="group bg-card-dark border border-border-dark rounded-xl animate-slide-up" style="animation-delay: 0.1s;" open="">
+                    <summary class="p-4 md:p-6 cursor-pointer flex justify-between items-center list-none font-bold text-white text-sm md:text-base transition-all duration-300 hover:bg-white/5 rounded-xl">
+                        Dois-je déjà avoir de l'expérience en trading ?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform duration-300 text-sm md:text-base">expand_more</span>
+                    </summary>
+                    <div class="px-4 md:px-6 pb-4 md:pb-6 text-slate-400 text-sm leading-relaxed border-t border-border-dark pt-4">
+                        Non. La formation est structurée pour amener un débutant complet au niveau professionnel. Nous reprenons toutes les bases avant d'attaquer la stratégie avancée.
+                    </div>
+                </details>
+                
+                <!-- FAQ 2 -->
+                <details class="group bg-card-dark border border-border-dark rounded-xl animate-slide-up" style="animation-delay: 0.2s;">
+                    <summary class="p-4 md:p-6 cursor-pointer flex justify-between items-center list-none font-bold text-white text-sm md:text-base transition-all duration-300 hover:bg-white/5 rounded-xl">
+                        Quel capital minimal faut-il pour commencer ?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform duration-300 text-sm md:text-base">expand_more</span>
+                    </summary>
+                    <div class="px-4 md:px-6 pb-4 md:pb-6 text-slate-400 text-sm leading-relaxed border-t border-border-dark pt-4">
+                        Pour un compte réel, nous recommandons au moins 50€.
+                    </div>
+                </details>
+                
+                <!-- FAQ 3 -->
+                <details class="group bg-card-dark border border-border-dark rounded-xl animate-slide-up" style="animation-delay: 0.3s;">
+                    <summary class="p-4 md:p-6 cursor-pointer flex justify-between items-center list-none font-bold text-white text-sm md:text-base transition-all duration-300 hover:bg-white/5 rounded-xl">
+                        L'accès au Discord est-il limité dans le temps ?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform duration-300 text-sm md:text-base">expand_more</span>
+                    </summary>
+                    <div class="px-4 md:px-6 pb-4 md:pb-6 text-slate-400 text-sm leading-relaxed border-t border-border-dark pt-4">
+                        Non, l'accès au Discord et aux mises à jour de la formation est à vie. Une seule inscription suffit pour bénéficier de tout le contenu futur.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 md:py-12 px-4 sm:px-6 border-t border-border-dark bg-background-dark scroll-fade-in">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 animate-fade-in">
+                <div class="size-5 md:size-6 text-primary">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor"></path>
+                    </svg>
+                </div>
+                <span class="text-white font-bold tracking-tight text-sm md:text-base">GOLD ACADEMIE</span>
+            </div>
+            
+            <!-- Links -->
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 text-xs md:text-sm text-slate-500 animate-fade-in" style="animation-delay: 0.1s;">
+                <a class="hover:text-primary transition-colors duration-300 link-transition" href="#">Mentions Légales</a>
+                <a class="hover:text-primary transition-colors duration-300 link-transition" href="#">Politique de Confidentialité</a>
+                <a class="hover:text-primary transition-colors duration-300 link-transition" href="#">Conditions Générales</a>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="text-xs md:text-sm text-slate-500 text-center md:text-right animate-fade-in" style="animation-delay: 0.2s;">
+                © 2024 Gold Academie. Tous droits réservés.
+            </div>
+        </div>
+        
+        <!-- Warning -->
+        <div class="max-w-3xl mx-auto mt-8 md:mt-12 text-center animate-fade-in" style="animation-delay: 0.3s;">
+            <p class="text-[10px] text-slate-600 uppercase tracking-widest leading-relaxed">
+                AVERTISSEMENT : Le trading comporte des risques importants de perte de capital. Les résultats passés ne garantissent pas les résultats futurs. Formez-vous et ne tradez qu'avec de l'argent que vous pouvez vous permettre de perdre.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modals pour les images détaillées - MODIFIÉS pour inclure des images -->
+    <div id="modal1" class="modal fixed inset-0 z-[999] bg-black/90 hidden items-center justify-center p-4">
+        <div class="relative max-w-6xl w-full max-h-[90vh] overflow-hidden rounded-2xl bg-card-dark border border-border-dark modal-content">
+            <button onclick="closeModal('modal1')" class="absolute top-4 right-4 z-10 size-10 rounded-full bg-black/50 hover:bg-black/80 flex items-center justify-center text-white hover:text-primary transition-colors duration-300">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            
+            <div class="grid lg:grid-cols-2 h-full">
+                <div class="p-8 overflow-y-auto">
+                    <div class="mb-6">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-bold mb-4">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                            </span>
+                            TRADE DU MOIS
+                        </span>
+                        <h3 class="text-3xl font-black text-white mb-2">+4500€ </h3>
+                        <p class="text-primary font-medium text-lg">Swing Trade sur XAUUSD</p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-white font-bold mb-3">📈 Analyse du Setup</h4>
+                            <p class="text-slate-300">Ce trade a été pris sur une zone de liquidity institutionnelle claire. Le marché avait créé un FVG (Fair Value Gap) après une manipulation de prix évidente.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-background-dark/50 rounded-xl p-4">
+                                <div class="text-xs text-slate-400 mb-1">Entrée</div>
+                                <div class="text-white font-bold">$2,168.50</div>
+                            </div>
+                            <div class="bg-background-dark/50 rounded-xl p-4">
+                                <div class="text-xs text-slate-400 mb-1">Sortie</div>
+                                <div class="text-white font-bold">$2,185.20</div>
+                            </div>
+                            <div class="bg-background-dark/50 rounded-xl p-4">
+                                <div class="text-xs text-slate-400 mb-1">Stop Loss</div>
+                                <div class="text-red-400 font-bold">$2,159.80</div>
+                            </div>
+                            <div class="bg-background-dark/50 rounded-xl p-4">
+                                <div class="text-xs text-slate-400 mb-1">Ratio R:R</div>
+                                <div class="text-green-400 font-bold">1:4.2</div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-white font-bold mb-3">🎯 Points clés de la stratégie</h4>
+                            <ul class="space-y-2 text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+                                    Attente de la manipulation institutionnelle
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+                                    Entrée sur confirmation de retour au FVG
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+                                    Gestion progressive du risque
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section image ajoutée -->
+                <div class="relative overflow-hidden bg-black">
+                    <img alt="Capture du trade Swing +2,450€" class="w-full h-full object-cover" src="./Fev11.jpg">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end">
+                        <div class="p-8 w-full">
+                            <div class="bg-black/60 backdrop-blur-sm rounded-xl p-6 border border-white/10">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="size-12 rounded-lg bg-primary/20 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-primary">trending_up</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold text-xl">Trade Swing Réussi</h4>
+                                        <p class="text-primary text-sm">Setup institutionnel parfait</p>
+                                    </div>
+                                </div>
+                                <p class="text-slate-300 text-sm">Capture d'écran réelle du trade montrant l'entrée précise et la progression vers la cible.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 avec image -->
+    <div id="modal2" class="modal fixed inset-0 z-[999] bg-black/90 hidden items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full max-h-[90vh] overflow-hidden rounded-2xl bg-card-dark border border-border-dark modal-content">
+            <button onclick="closeModal('modal2')" class="absolute top-4 right-4 z-10 size-10 rounded-full bg-black/50 hover:bg-black/80 flex items-center justify-center text-white hover:text-primary transition-colors duration-300">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            
+            <div class="p-8">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-black text-white mb-2">+1,875€ - Day Trade Scalping</h3>
+                    <p class="text-primary font-medium">Entrée parfaite sur manipulation de prix</p>
+                </div>
+                
+                <!-- Image ajoutée -->
+                <div class="aspect-video rounded-xl overflow-hidden mb-6 relative group">
+                    <img alt="Capture du Day Trade +1,875€" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="./Fev10.jpg">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                        <div class="p-6 w-full">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-white font-bold">Day Trade Réussi</div>
+                                    <div class="text-slate-300 text-sm">Entrée précise sur zone de support</div>
+                                </div>
+                                <span class="material-symbols-outlined text-primary">zoom_in</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-background-dark/50 rounded-xl p-4 text-center">
+                        <div class="text-xs text-slate-400 mb-1">Durée</div>
+                        <div class="text-white font-bold">4 heures</div>
+                    </div>
+                    <div class="bg-background-dark/50 rounded-xl p-4 text-center">
+                        <div class="text-xs text-slate-400 mb-1">Lot size</div>
+                        <div class="text-white font-bold">1.8</div>
+                    </div>
+                    <div class="bg-background-dark/50 rounded-xl p-4 text-center">
+                        <div class="text-xs text-slate-400 mb-1">Pips</div>
+                        <div class="text-white font-bold">+42.5</div>
+                    </div>
+                    <div class="bg-background-dark/50 rounded-xl p-4 text-center">
+                        <div class="text-xs text-slate-400 mb-1">Profit</div>
+                        <div class="text-green-400 font-bold">+1,875€</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 avec image -->
+    <div id="modal3" class="modal fixed inset-0 z-[999] bg-black/90 hidden items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full max-h-[90vh] overflow-hidden rounded-2xl bg-card-dark border border-border-dark modal-content">
+            <button onclick="closeModal('modal3')" class="absolute top-4 right-4 z-10 size-10 rounded-full bg-black/50 hover:bg-black/80 flex items-center justify-center text-white hover:text-primary transition-colors duration-300">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            
+            <div class="p-8">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-black text-white mb-2">Performance Mars 2024</h3>
+                    <p class="text-primary font-medium">27 trades - 77.8% de win rate</p>
+                </div>
+                
+                <!-- Image ajoutée -->
+                <div class="aspect-video rounded-xl overflow-hidden mb-6 relative group">
+                    <img alt="Performance Mars 2024" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="./Fev 9.jpg">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                        <div class="p-6 w-full">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-white font-bold">Performance Mensuelle</div>
+                                    <div class="text-slate-300 text-sm">Mois record avec gestion de risque optimale</div>
+                                </div>
+                                <span class="material-symbols-outlined text-primary">bar_chart</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center text-slate-300">
+                    <p>Un mois exceptionnel avec une gestion du risque optimale et des setups de qualité.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4 avec image -->
+    <div id="modal4" class="modal fixed inset-0 z-[999] bg-black/90 hidden items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full max-h-[90vh] overflow-hidden rounded-2xl bg-card-dark border border-border-dark modal-content">
+            <button onclick="closeModal('modal4')" class="absolute top-4 right-4 z-10 size-10 rounded-full bg-black/50 hover:bg-black/80 flex items-center justify-center text-white hover:text-primary transition-colors duration-300">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            
+            <div class="p-8">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-black text-white mb-2">Scalping +850€</h3>
+                    <p class="text-primary font-medium">Trade rapide en 15 minutes</p>
+                </div>
+                
+                <!-- Image ajoutée -->
+                <div class="aspect-video rounded-xl overflow-hidden mb-6 relative group">
+                    <img alt="Scalping +850€" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="./Fev8.jpg">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                        <div class="p-6 w-full">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-white font-bold">Scalping Réussi</div>
+                                    <div class="text-slate-300 text-sm">Entrée rapide sur momentum</div>
+                                </div>
+                                <span class="material-symbols-outlined text-primary">bolt</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center text-slate-300">
+                    <p>Trade scalping rapide avec entrée précise sur momentum et sortie au premier signe de ralentissement.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5 avec image -->
+    <div id="modal5" class="modal fixed inset-0 z-[999] bg-black/90 hidden items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full max-h-[90vh] overflow-hidden rounded-2xl bg-card-dark border border-border-dark modal-content">
+            <button onclick="closeModal('modal5')" class="absolute top-4 right-4 z-10 size-10 rounded-full bg-black/50 hover:bg-black/80 flex items-center justify-center text-white hover:text-primary transition-colors duration-300">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            
+            <div class="p-8">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-black text-white mb-2">Trade FVG +3,200€</h3>
+                    <p class="text-primary font-medium">Zone premium institutionnelle</p>
+                </div>
+                
+                <!-- Image ajoutée -->
+                <div class="aspect-video rounded-xl overflow-hidden mb-6 relative group">
+                    <img alt="Trade FVG +3,200€" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="./Fev7.jpg">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                        <div class="p-6 w-full">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-white font-bold">Trade FVG Premium</div>
+                                    <div class="text-slate-300 text-sm">Zone institutionnelle parfaite</div>
+                                </div>
+                                <span class="material-symbols-outlined text-primary">trending_up</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center text-slate-300">
+                    <p>Trade sur Fair Value Gap institutionnel avec entrée précise et profit maximal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour observer les éléments et les animer au scroll
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Observer les enfants pour des animations en cascade
+                        const children = entry.target.querySelectorAll('.animate-slide-up, .animate-fade-in, .animate-scale-in');
+                        children.forEach((child, index) => {
+                            setTimeout(() => {
+                                child.classList.add('visible');
+                            }, index * 100); // Délai progressif
+                        });
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observer toutes les sections
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Observer les éléments spécifiques
+            document.querySelectorAll('.scroll-fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Fonction pour gérer le menu mobile
+        function initMobileMenu() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        setTimeout(() => {
+                            mobileMenu.classList.remove('opacity-0', '-translate-y-2');
+                            mobileMenu.classList.add('opacity-100', 'translate-y-0');
+                        }, 10);
+                        mobileMenuButton.querySelector('.material-symbols-outlined').textContent = 'close';
+                    } else {
+                        mobileMenu.classList.add('opacity-0', '-translate-y-2');
+                        mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+                        setTimeout(() => {
+                            mobileMenu.classList.add('hidden');
+                        }, 300);
+                        mobileMenuButton.querySelector('.material-symbols-outlined').textContent = 'menu';
+                    }
+                });
+                
+                // Fermer le menu en cliquant sur un lien
+                const mobileLinks = mobileMenu.querySelectorAll('a');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('opacity-0', '-translate-y-2');
+                        mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+                        setTimeout(() => {
+                            mobileMenu.classList.add('hidden');
+                        }, 300);
+                        mobileMenuButton.querySelector('.material-symbols-outlined').textContent = 'menu';
+                    });
+                });
+                
+                // Fermer le menu en cliquant à l'extérieur
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('opacity-0', '-translate-y-2');
+                        mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+                        setTimeout(() => {
+                            mobileMenu.classList.add('hidden');
+                        }, 300);
+                        mobileMenuButton.querySelector('.material-symbols-outlined').textContent = 'menu';
+                    }
+                });
+            }
+        }
+
+        // Fonctions pour les modals
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex';
+                setTimeout(() => {
+                    modal.classList.add('active');
+                }, 10);
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            }
+        }
+
+        // Fonction de filtrage pour la galerie
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const filterButtons = document.querySelectorAll('#gallery-filter button');
+            
+            // Animation de transition
+            items.forEach(item => {
+                item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                item.style.opacity = '0.5';
+                item.style.transform = 'scale(0.95)';
+            });
+            
+            // Mettre à jour les boutons actifs
+            filterButtons.forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-background-dark', 'border-primary');
+                btn.classList.add('bg-card-dark', 'text-white', 'border-border-dark');
+            });
+            
+            // Activer le bouton cliqué
+            const activeButton = event.target;
+            activeButton.classList.remove('bg-card-dark', 'text-white', 'border-border-dark');
+            activeButton.classList.add('bg-primary', 'text-background-dark', 'border-primary');
+            
+            setTimeout(() => {
+                // Filtrage des éléments
+                items.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-filter') === category) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+                
+                // Ajuster la grille pour les éléments affichés
+                setTimeout(() => {
+                    const visibleItems = document.querySelectorAll('.gallery-item[style*="display: block"], .gallery-item:not([style*="display: none"])');
+                    
+                    // Réorganiser la grille pour les éléments visibles
+                    visibleItems.forEach((item, index) => {
+                        if (index === 0 && visibleItems.length >= 1 && category === 'all') {
+                            item.classList.add('lg:col-span-2');
+                        } else {
+                            item.classList.remove('lg:col-span-2');
+                        }
+                    });
+                }, 350);
+            }, 300);
+        }
+
+        // Initialisation des animations au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser les animations au scroll
+            initScrollAnimations();
+            
+            // Initialiser le menu mobile
+            initMobileMenu();
+            
+            // Initialiser la galerie
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+            
+            // Activer l'animation des éléments de la galerie
+            setTimeout(() => {
+                galleryItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 500);
+            
+            // Assurer que le premier élément a la bonne classe
+            const firstItem = document.querySelector('.gallery-item');
+            if (firstItem) {
+                firstItem.classList.add('lg:col-span-2');
+            }
+            
+            // Fermer les modals avec Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const modals = document.querySelectorAll('.modal');
+                    modals.forEach(modal => {
+                        if (!modal.classList.contains('hidden')) {
+                            closeModal(modal.id);
+                        }
+                    });
+                }
+            });
+            
+            // Fermer les modals en cliquant à l'extérieur
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal(this.id);
+                    }
+                });
+            });
+            
+            // Smooth scroll pour les liens d'ancrage
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animation de l'en-tête au scroll
+            let lastScroll = 0;
+            const header = document.querySelector('header');
+            
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll <= 0) {
+                    header.style.transform = 'translateY(0)';
+                    header.style.backdropFilter = 'blur(12px)';
+                    return;
+                }
+                
+                if (currentScroll > lastScroll && currentScroll > 100) {
+                    // Scrolling down
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    // Scrolling up
+                    header.style.transform = 'translateY(0)';
+                }
+                
+                // Ajuster le flou de l'arrière-plan
+                if (currentScroll > 50) {
+                    header.style.backdropFilter = 'blur(20px)';
+                } else {
+                    header.style.backdropFilter = 'blur(12px)';
+                }
+                
+                lastScroll = currentScroll;
+            });
+        });
+
+        // Animation de rotation lente pour les étoiles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin-slow {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+            .animate-spin-slow {
+                animation: spin-slow 20s linear infinite;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
